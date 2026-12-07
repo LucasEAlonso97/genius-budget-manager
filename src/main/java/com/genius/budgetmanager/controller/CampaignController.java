@@ -13,6 +13,7 @@ import com.genius.budgetmanager.service.CampaignService;
 
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,19 +36,15 @@ public class CampaignController {
     @GetMapping
     @Operation(
         summary = "Listar campanas",
-        description = "Retorna todas las campanas. Acepta filtro opcional por status o cliente.")
+        description = "Retorna todas las campanas. Acepta filtros opcionales por status y/o client (pueden combinarse). Si el cliente no existe, devuelve una lista vacia con HTTP 200."
+    )
+    @ApiResponse(responseCode = "200", description = "Listado de campanas obtenido correctamente")
     public ResponseEntity<List<Campaign>> getCampaigns(
+        @Parameter(description = "Filtrar por estado de la campana (ej: active, paused, closed, draft)")
         @RequestParam(required = false) String status,
+        @Parameter(description = "Filtrar por nombre del cliente (ej: SuenoSimple, TechStore)")
         @RequestParam(required = false) String client) {
-        if (status != null && !status.isBlank()) {
-            return ResponseEntity.ok(campaignService.getCampaignsByStatus(status));
-        }
-
-        if (client != null && !client.isBlank()) {
-            return ResponseEntity.ok(campaignService.getCampaignsByClient(client));
-        }
-
-        return ResponseEntity.ok(campaignService.getAllCampaigns());
+        return ResponseEntity.ok(campaignService.getCampaigns(status, client));
     }
 
     @GetMapping("/summary")

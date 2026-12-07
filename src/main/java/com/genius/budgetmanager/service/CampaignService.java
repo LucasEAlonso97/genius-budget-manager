@@ -28,6 +28,15 @@ public class CampaignService {
         return repository.findAll();
     }
 
+    public List<Campaign> getCampaigns(String status, String client) {
+        return repository.findAll().stream()
+                .filter(campaign -> status == null || status.isBlank()
+                        || (campaign.getStatus() != null && campaign.getStatus().equalsIgnoreCase(status.trim())))
+                .filter(campaign -> client == null || client.isBlank()
+                        || (campaign.getClient() != null && campaign.getClient().equalsIgnoreCase(client.trim())))
+                .collect(Collectors.toList());
+    }
+
     public ClientSummary getSummaryByClientAndStatus(String client, String status) {
         List<Campaign> campaigns = repository.findAll().stream()
                 .filter(campaign -> campaign.getClient().equals(client) && campaign.getStatus().equals(status))
