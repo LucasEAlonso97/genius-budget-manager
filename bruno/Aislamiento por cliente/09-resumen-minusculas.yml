@@ -1,0 +1,29 @@
+info:
+  name: "Resumen - Minúsculas (esperado igual que el listado)"
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{HOST_LANDINGS}}/campaigns/client/summary?client=suenosimple"
+  params:
+    - name: client
+      value: "suenosimple"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        // Hoy falla con 404: el resumen distingue mayúsculas y el listado no.
+        test("200 y resumen de SuenoSimple", function() {
+          expect(res.getStatus()).to.equal(200);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
