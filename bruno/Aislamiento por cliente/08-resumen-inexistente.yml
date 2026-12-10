@@ -1,0 +1,29 @@
+info:
+  name: "Resumen - Cliente inexistente"
+  type: http
+  seq: 8
+
+http:
+  method: GET
+  url: "{{HOST_LANDINGS}}/campaigns/client/summary?client=NoExiste"
+  params:
+    - name: client
+      value: "NoExiste"
+      type: query
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        // Comportamiento actual: 404. Si se unifica con el listado, cambiar a 200 con todo en 0.
+        test("404 sin datos de otros clientes", function() {
+          expect(res.getStatus()).to.equal(404);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
