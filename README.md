@@ -39,6 +39,8 @@ mvn spring-boot:run
 
 La aplicación inicia en `http://localhost:8080`.
 
+> Para levantar los cuatro servicios del ecosistema juntos, usá el script unificado `genius-dashboard/scripts/start-all.ps1`.
+
 ## Cómo probar la API sin frontend
 
 Este proyecto incluye Swagger UI, una interfaz visual que permite ejecutar cualquier endpoint directamente desde el navegador sin necesidad de una aplicación frontend ni de instalar herramientas adicionales.
