@@ -81,12 +81,15 @@ La colección también puede importarse en Postman usando la especificación Ope
 |--------|------|-------------|
 | GET | `/api/campaigns` | Listar todas las campañas |
 | GET | `/api/campaigns?status={status}` | Filtrar campañas por estado |
+| GET | `/api/campaigns?client={client}` | Filtrar campañas por cliente |
 | GET | `/api/campaigns/summary` | KPIs globales de campañas activas |
 | GET | `/api/campaigns/{id}` | Obtener campaña por ID |
 | GET | `/api/campaigns/{id}/summary` | Resumen de presupuesto |
 | GET | `/api/campaigns/{id}/expenses` | Listar gastos de la campaña |
+| POST | `/api/campaigns` | Crear una campaña |
 | POST | `/api/campaigns/{id}/expenses` | Registrar un gasto |
 | PUT | `/api/campaigns/{id}/budget` | Actualizar presupuesto |
+| GET | `/api/campaigns/client/summary?client={client}&status={status}` | Resumen por cliente (status por defecto `active`) |
 
 Los valores válidos para `status` son: `active`, `paused`, `closed`, `draft`.
 
