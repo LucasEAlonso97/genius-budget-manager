@@ -1,0 +1,24 @@
+info:
+  name: POST - campaign expense
+  type: http
+  seq: 10
+
+http:
+  method: POST
+  url: "{{HOST_LANDINGS}}/campaigns/{{CAMPAING_ID}}/expenses"
+  body:
+    type: json
+    data: |-
+      {
+        "description": "Meta Ads Abril",
+        "amount": 18000.0,
+        "category": "ads_spend",
+        "date": "2026-04-10"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

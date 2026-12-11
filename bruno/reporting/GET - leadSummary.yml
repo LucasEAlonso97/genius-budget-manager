@@ -1,7 +1,7 @@
 info:
   name: GET - leadSummary
   type: http
-  seq: 5
+  seq: 1
 
 http:
   method: GET

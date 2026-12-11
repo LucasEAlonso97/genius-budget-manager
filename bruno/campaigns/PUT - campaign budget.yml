@@ -1,0 +1,22 @@
+info:
+  name: PUT - campaign budget
+  type: http
+  seq: 11
+
+http:
+  method: PUT
+  url: "{{HOST_LANDINGS}}/campaigns/{{CAMPAING_ID}}/budget"
+  body:
+    type: json
+    data: |-
+      {
+        "budget": 250000.0
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
