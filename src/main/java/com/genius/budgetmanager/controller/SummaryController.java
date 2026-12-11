@@ -18,7 +18,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
 @RequestMapping("/api/campaigns")
-@Tag(name = "Resumenes", description = "Resumenes de presupuesto y campañas")
+@Tag(name = "Resumenes", description = "Resumenes de campañas y presupuesto")
 public class SummaryController {
 
     @Autowired

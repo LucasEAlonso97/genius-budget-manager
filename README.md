@@ -18,6 +18,8 @@ Esta API resuelve la necesidad de tener visibilidad centralizada sobre el estado
 |----------|-----------------------------------------------|
 | `GET /api/campaigns` | El equipo necesita ver el listado completo de campañas activas y pasadas sin tener que consultar a otra persona. |
 | `GET /api/campaigns?status=active` | El account manager de SueñoSimple quiere ver solo las campañas en curso para reportar el estado semanal. |
+| `GET /api/campaigns?client=SuenoSimple` | El account manager quiere ver únicamente las campañas asociadas a un cliente específico. |
+| `GET /api/campaigns?client=SuenoSimple&status=active` | Permite combinar ambos filtros para consultar las campañas activas de un cliente puntual. |
 | `GET /api/campaigns/{id}` | Un developer o media buyer necesita el detalle de una campaña específica antes de registrar un gasto. |
 | `GET /api/campaigns/{id}/summary` | El cliente pide saber cuánto presupuesto consumió hasta hoy y cuánto le queda disponible. |
 | `GET /api/campaigns/{id}/expenses` | El equipo de administración necesita auditar todos los gastos de una campaña para validar la facturación. |
@@ -37,6 +39,8 @@ mvn spring-boot:run
 
 La aplicación inicia en `http://localhost:8080`.
 
+> Para levantar los cuatro servicios del ecosistema juntos, usá el script unificado `genius-dashboard/scripts/start-all.ps1`.
+
 ## Cómo probar la API sin frontend
 
 Este proyecto incluye Swagger UI, una interfaz visual que permite ejecutar cualquier endpoint directamente desde el navegador sin necesidad de una aplicación frontend ni de instalar herramientas adicionales.
@@ -50,7 +54,7 @@ Este proyecto incluye Swagger UI, una interfaz visual que permite ejecutar cualq
 3. Hacer clic en el botón **Try it out** (esquina superior derecha del endpoint).
 4. Completar los parámetros requeridos:
    - Si el endpoint tiene un **path param** (como `{id}`), escribir el valor en el campo correspondiente.
-   - Si el endpoint acepta un **query param** (como `?status=active`), completar el campo que aparece.
+   - Si el endpoint acepta un **query param** (como `?status=active` o `?client=SuenoSimple`), completar el campo que aparece.
    - Si el endpoint requiere un **body** (POST o PUT), el campo de texto ya muestra un ejemplo del JSON esperado. Editarlo con los valores deseados.
 5. Hacer clic en **Execute**.
 6. La respuesta aparece debajo: código HTTP, headers y body en formato JSON.
@@ -81,7 +85,8 @@ La colección también puede importarse en Postman usando la especificación Ope
 |--------|------|-------------|
 | GET | `/api/campaigns` | Listar todas las campañas |
 | GET | `/api/campaigns?status={status}` | Filtrar campañas por estado |
-| GET | `/api/campaigns?client={client}` | Filtrar campañas por cliente |
+| GET | `/api/campaigns?client={client}` | Filtrar campañas por cliente (devuelve lista vacía con 200 si no existe) |
+| GET | `/api/campaigns?client={client}&status={status}` | Filtrar campañas combinando cliente y estado |
 | GET | `/api/campaigns/summary` | KPIs globales de campañas activas |
 | GET | `/api/campaigns/{id}` | Obtener campaña por ID |
 | GET | `/api/campaigns/{id}/summary` | Resumen de presupuesto |

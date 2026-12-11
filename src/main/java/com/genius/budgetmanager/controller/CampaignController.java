@@ -10,6 +10,7 @@ import com.genius.budgetmanager.service.CampaignService;
 
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -81,7 +82,9 @@ public class CampaignController {
         description = "Retorna todas las campañas. Acepta filtro opcional por status o cliente."
     )
     public ResponseEntity<List<Campaign>> getCampaigns(
+        @Parameter(description = "Filtrar por estado de la campana (ej: active, paused, closed, draft)")
         @RequestParam(required = false) String status,
+        @Parameter(description = "Filtrar por nombre del cliente (ej: SuenoSimple, TechStore)")
         @RequestParam(required = false) String client) {
         if (status != null && !status.isBlank()) {
             return ResponseEntity.ok(campaignHelper.getCampaignsByStatus(status));
