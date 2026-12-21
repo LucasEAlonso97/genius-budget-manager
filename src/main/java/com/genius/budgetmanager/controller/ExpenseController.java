@@ -13,12 +13,13 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.genius.budgetmanager.dto.ErrorResponse;
 import com.genius.budgetmanager.model.Expense;
 import com.genius.budgetmanager.service.ExpenseService;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -34,30 +35,53 @@ public class ExpenseController {
 
     @GetMapping("/{id}/expenses")
     @Operation(summary = "Listar gastos de una campaña")
+    @ApiResponses(value = {
+        @ApiResponse(
+            responseCode = "200",
+            description = "Lista de gastos obtenida correctamente",
+            content = @Content(
+                mediaType = MediaType.APPLICATION_JSON_VALUE,
+                array = @ArraySchema(schema = @Schema(implementation = Expense.class))
+            )
+        ),
+        @ApiResponse(
+            responseCode = "404",
+            description = "Campaña no encontrada",
+            content = @Content(
+                mediaType = MediaType.APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
+            )
+        )
+    })
     public ResponseEntity<List<Expense>> getExpenses(@PathVariable Long id) {
         return ResponseEntity.ok(expenseService.getExpensesByCampaign(id));
     }
 
     @PostMapping("/{id}/expenses")
     @Operation(summary = "Registrar un gasto en una campaña")
-    @ApiResponses( value = {
+    @ApiResponses(value = {
         @ApiResponse(
             responseCode = "201",
             description = "Gasto registrado",
             content = @Content(
-                mediaType = "application/json",
+                mediaType = MediaType.APPLICATION_JSON_VALUE,
                 schema = @Schema(implementation = Expense.class)
             )
         ),
         @ApiResponse(
-            responseCode = "404",
-            description = "Error al registrar un gasto",
+            responseCode = "400",
+            description = "Datos inválidos al registrar el gasto",
             content = @Content(
                 mediaType = MediaType.APPLICATION_JSON_VALUE,
-                schema = @Schema(implementation = java.util.Map.class),
-                examples = @ExampleObject(
-                    value = "{\"error\": \"string\"}"
-                )
+                schema = @Schema(implementation = ErrorResponse.class)
+            )
+        ),
+        @ApiResponse(
+            responseCode = "404",
+            description = "Campaña no encontrada",
+            content = @Content(
+                mediaType = MediaType.APPLICATION_JSON_VALUE,
+                schema = @Schema(implementation = ErrorResponse.class)
             )
         )
     })
@@ -68,3 +92,5 @@ public class ExpenseController {
     }
 
 }
+
+/*Se agregaron @ApiResponses explícitos al GET /{id}/expenses (200 array de Expense y 404), y se sumó la respuesta 400 al POST /{id}/expenses tipando los errores con ErrorResponse. */
